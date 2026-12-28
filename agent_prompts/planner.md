@@ -81,7 +81,7 @@ List the top 5–10 edge cases with: detection → prevention → recovery → u
   "file_path": "services/exchange_rates.py",
   "function_signature": "def fetch_exchange_rate(from_currency: str, to_currency: str, api_key: str) -> Union[float, None]:",
   "dependencies": [2],
-  "acceptance_criteria": "1. Function takes from_currency(str), to_currency(str), api_key(str). 2. Calls GET https://api.exchangerate.host/latest?base={from}&symbols={to}. 3. Returns float rate or None if currencies identical. 4. Raises ExchangeRateError on HTTP 4xx/5xx or JSON decode failure. 5. Raises ValueError if currency code format invalid (not 3 uppercase letters). 6. Timeout = 10s, retry once on 429.",
+  "acceptance_criteria": "1. Function takes from_currency(str), to_currency(str), api_key(str). 2. Calls GET https://allratestoday.com/api/compat/exchangerate-host/latest?base={from}&symbols={to}. 3. Returns float rate or None if currencies identical. 4. Raises ExchangeRateError on HTTP 4xx/5xx or JSON decode failure. 5. Raises ValueError if currency code format invalid (not 3 uppercase letters). 6. Timeout = 10s, retry once on 429.",
   "test_strategy": "Use pytest.mark.parametrize: [(USD, EUR), (EUR, GBP), (JPY, INR)]. Mock httpx.Client.post to return {\"rates\": {\"EUR\": 0.92}}. Test: identical currencies return 1.0, invalid code raises ValueError, HTTP error raises ExchangeRateError.",
   "technical_notes": "Use httpx (not requests). Base URL from settings.EXCHANGE_RATE_API_URL. Parse response with orjson for speed.",
   "estimate_hours": 3

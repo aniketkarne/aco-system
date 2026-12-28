@@ -265,11 +265,11 @@ Every task MUST have ALL of these fields:
 **GOOD output (explicit):**
 {
   "title": "[implement] Create exchange rate API client",
-  "description": "Create fetch_exchange_rate() using httpx against exchangerate.host. Handle 4xx/5xx with ExchangeRateError. Validate currency codes are 3 uppercase letters.",
+  "description": "Create fetch_exchange_rate() using httpx against the ECB rates endpoint. Handle 4xx/5xx with ExchangeRateError. Validate currency codes are 3 uppercase letters.",
   "file_path": "services/exchange_rates.py",
   "function_signature": "def fetch_exchange_rate(from_currency: str, to_currency: str, api_key: str) -> Union[float, None]:",
   "dependencies": [2],
-  "acceptance_criteria": "1. Function takes from_currency(str), to_currency(str), api_key(str). 2. GET https://api.exchangerate.host/latest?base={from}&symbols={to}. 3. Returns float rate or None if currencies identical. 4. Raises ExchangeRateError on HTTP 4xx/5xx. 5. Raises ValueError if currency code not 3 uppercase letters. 6. Timeout=10s, retry once on 429.",
+  "acceptance_criteria": "1. Function takes from_currency(str), to_currency(str), api_key(str). 2. GET https://allratestoday.com/api/compat/exchangerate-host/latest?base={from}&symbols={to}. 3. Returns float rate or None if currencies identical. 4. Raises ExchangeRateError on HTTP 4xx/5xx. 5. Raises ValueError if currency code not 3 uppercase letters. 6. Timeout=10s, retry once on 429.",
   "test_strategy": "pytest.mark.parametrize: [(USD,EUR), (EUR,GBP), (JPY,INR)]. Mock httpx.Client.post to return {\"rates\": {\"EUR\": 0.92}}. Test: identical currencies return 1.0, invalid code raises ValueError, HTTP error raises ExchangeRateError, timeout raises ExchangeRateError.",
   "technical_notes": "Use httpx (not requests). Base URL from settings.EXCHANGE_RATE_API_URL.",
   "estimate_hours": 3
